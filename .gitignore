@@ -1,0 +1,13 @@
+# Cloned upstream repos (fetched via scripts/fetch-upstream.sh)
+repos/
+
+# Rust build artifacts
+target*/
+**/target/
+
+# Lean 4 build artifacts
+lean/.lake/
+
+# Local staging drafts (not published to repo)
+DRAFTS.md
+UPSTREAM_QUANTUMGLOW_DRAFT.md

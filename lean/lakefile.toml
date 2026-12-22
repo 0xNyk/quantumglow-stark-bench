@@ -1,0 +1,6 @@
+name = "QuantumglowStarkBounds"
+version = "0.1.0"
+defaultTargets = ["QuantumglowStarkBounds"]
+
+[[lean_lib]]
+name = "QuantumglowStarkBounds"

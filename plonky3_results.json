@@ -1,0 +1,170 @@
+{
+  "single_flock_xmss": [
+    {
+      "xmss": 64,
+      "avx512": {
+        "rc": 0,
+        "maxrss_mib": 809.0,
+        "k": 64,
+        "threads": 8,
+        "runs": 5,
+        "prove_ms": 190.421,
+        "verify_ms": 51.032,
+        "proof_bytes": 260868,
+        "proof_kib": 254.8,
+        "sigs_per_sec": 336.1,
+        "ands_per_sig": 1860081,
+        "k_log": 21
+      },
+      "avx2": {
+        "rc": 0,
+        "maxrss_mib": 958.6,
+        "k": 64,
+        "threads": 8,
+        "runs": 5,
+        "prove_ms": 290.314,
+        "verify_ms": 56.232,
+        "proof_bytes": 260868,
+        "proof_kib": 254.8,
+        "sigs_per_sec": 220.45,
+        "ands_per_sig": 1860081,
+        "k_log": 21
+      },
+      "avx512_speedup": 1.525
+    },
+    {
+      "xmss": 128,
+      "avx512": {
+        "rc": 0,
+        "maxrss_mib": 808.8,
+        "k": 128,
+        "threads": 8,
+        "runs": 5,
+        "prove_ms": 212.604,
+        "verify_ms": 51.248,
+        "proof_bytes": 270273,
+        "proof_kib": 263.9,
+        "sigs_per_sec": 602.06,
+        "ands_per_sig": 1860081,
+        "k_log": 21
+      },
+      "avx2": {
+        "rc": 0,
+        "maxrss_mib": 1462.4,
+        "k": 128,
+        "threads": 8,
+        "runs": 5,
+        "prove_ms": 395.486,
+        "verify_ms": 56.292,
+        "proof_bytes": 270273,
+        "proof_kib": 263.9,
+        "sigs_per_sec": 323.65,
+        "ands_per_sig": 1860081,
+        "k_log": 21
+      },
+      "avx512_speedup": 1.86
+    },
+    {
+      "xmss": 256,
+      "avx512": {
+        "rc": 0,
+        "maxrss_mib": 939.0,
+        "mem_avail_before_gib": 10.26,
+        "k": 256,
+        "threads": 8,
+        "runs": 3,
+        "prove_ms": 273.122,
+        "verify_ms": 51.4,
+        "proof_bytes": 280362,
+        "proof_kib": 273.8,
+        "sigs_per_sec": 937.31,
+        "ands_per_sig": 1860081,
+        "k_log": 21
+      },
+      "avx2": {
+        "rc": 0,
+        "maxrss_mib": 2496.7,
+        "mem_avail_before_gib": 10.33,
+        "k": 256,
+        "threads": 8,
+        "runs": 3,
+        "prove_ms": 639.001,
+        "verify_ms": 56.372,
+        "proof_bytes": 280362,
+        "proof_kib": 273.8,
+        "sigs_per_sec": 400.63,
+        "ands_per_sig": 1860081,
+        "k_log": 21
+      },
+      "avx512_speedup": 2.34
+    },
+    {
+      "xmss": 512,
+      "avx512": {
+        "rc": 0,
+        "maxrss_mib": 1509.0,
+        "mem_avail_before_gib": 10.43,
+        "k": 512,
+        "threads": 8,
+        "runs": 3,
+        "prove_ms": 416.248,
+        "verify_ms": 51.671,
+        "proof_bytes": 291859,
+        "proof_kib": 285.0,
+        "sigs_per_sec": 1230.04,
+        "ands_per_sig": 1860081,
+        "k_log": 21
+      },
+      "avx2": {
+        "rc": 0,
+        "maxrss_mib": 2808.7,
+        "mem_avail_before_gib": 10.6,
+        "k": 512,
+        "threads": 8,
+        "runs": 3,
+        "prove_ms": 948.653,
+        "verify_ms": 56.947,
+        "proof_bytes": 291859,
+        "proof_kib": 285.0,
+        "sigs_per_sec": 539.71,
+        "ands_per_sig": 1860081,
+        "k_log": 21
+      },
+      "avx512_speedup": 2.279
+    },
+    {
+      "xmss": 1024,
+      "avx512": {
+        "rc": 0,
+        "maxrss_mib": 2148.9,
+        "mem_avail_before_gib": 10.63,
+        "k": 1024,
+        "threads": 8,
+        "runs": 3,
+        "prove_ms": 585.02,
+        "verify_ms": 51.852,
+        "proof_bytes": 311515,
+        "proof_kib": 304.2,
+        "sigs_per_sec": 1750.37,
+        "ands_per_sig": 1860081,
+        "k_log": 21
+      },
+      "avx2": {
+        "rc": 0,
+        "maxrss_mib": 3442.9,
+        "mem_avail_before_gib": 10.6,
+        "k": 1024,
+        "threads": 8,
+        "runs": 3,
+        "prove_ms": 1525.765,
+        "verify_ms": 57.018,
+        "proof_bytes": 311515,
+        "proof_kib": 304.2,
+        "sigs_per_sec": 671.14,
+        "ands_per_sig": 1860081,
+        "k_log": 21
+      },
+      "avx512_speedup": 2.608
+    }
+  ]
+}
