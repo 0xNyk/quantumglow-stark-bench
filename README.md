@@ -71,7 +71,7 @@ Raw ML-DSA-44 votes under SIMD-0772 cost `2,648 B/vote` (`2,420 B` sig + 3 QUIC 
 Conclusion: STARK vote aggregation needs 8.4x to 12.9x less bandwidth than raw ML-DSA-44 votes in the merged format (8.7x to 13.3x in the draft), but on the hardware tested here proving takes longer than a 200 ms slot. A design that aggregates votes this way would have to do it across several slots or with faster provers. Quantumglow avoids the step instead.
 
 ## 4. Lean 4.36.0 Formal Verification
-`lean/QuantumglowStarkBounds.lean` builds cleanly with **0 `sorry`** and **0 custom axioms** (13 main theorems plus 8 helper lemmas) proving validator disjointness (no double-counting), exact stake-sum preservation, 60%/80% quorum intersection (20%/60%), strict depth monotonicity, the 200 ms recursive wall (`tMerge + tVerify > 200`), and more than 13x compression against the draft's vote size. The last one doesn't hold for the merged format, where the ratio is 12.85x.
+`lean/QuantumglowStarkBounds.lean` builds cleanly with **0 `sorry`** and **0 custom axioms** (13 main theorems plus 8 helper lemmas) proving stake sums for disjoint sets of validators (disjointness is a condition of the model, not a result), the arithmetic of 60%/80% quorum intersection (20%/60%), strict depth monotonicity, the 200 ms recursive wall (`tMerge + tVerify > 200`), and more than 13x compression against the draft's vote size. The last one doesn't hold for the merged format, where the ratio is 12.85x. The proofs don't cover the STARK systems themselves.
 
 ## Reproducing Locally
 
