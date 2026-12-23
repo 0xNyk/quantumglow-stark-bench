@@ -1,13 +1,13 @@
 # quantumglow-stark-bench
 
-Reproducible AVX-512 vs AVX2 benchmarks and Lean 4 formal proofs evaluating post-quantum STARK vote aggregation (`leanVM` and `Plonky3` PR #2533 Flock) against a 200 ms Quantumglow slot budget and SIMD-0772 raw ML-DSA-44 vote wire costs.
+Reproducible AVX-512 vs AVX2 benchmarks and Lean 4 formal proofs evaluating post-quantum STARK vote aggregation (`leanVM` and `Plonky3` PR #2533 Flock) against a 200 ms slot and SIMD-0772 raw ML-DSA-44 vote wire costs.
 
 Pinned primary-source commits:
 - `leanEthereum/leanVM`: `e3869eba4a948d1f9156583ae060de658f0733a7`
 - `Plonky3/Plonky3` (PR #2533 Flock `p3-xmss`): `9d4e1ce0c4a5875072b354800e046ce0c17ce6e2`
 - SIMD-0772 reference commit: `2d40958ce17c733d52a230d374ba1961734c3844`
 
-![Quantumglow STARK Aggregation Receipt Card](assets/quantumglow-stark-card.png)
+> **Correction, December 23, 2026.** These results don't measure Quantumglow. [Quantumglow](https://www.anza.xyz/blog/quantumglow-will-solana%E2%80%99s-performance-survive-quantum-computing) doesn't combine votes into one proof, so it never runs the step timed here. An earlier version of this README said that Quantumglow needs STARK certificates or faster hardware. That was wrong. The measurements themselves haven't changed.
 
 ## Hardware & Build Configuration
 - CPU: Intel Xeon, 8 physical cores (1 thread/core, NUMA node0), AVX-512 (`avx512f/dq/bw/vl/vbmi/vbmi2/gfni/vaes`)
@@ -46,7 +46,7 @@ Pinned primary-source commits:
 
 At 1,024 signatures on 8-core AVX-512, Plonky3 Flock beats `leanVM` on single-proof proving by **1.56x** (`585.0 ms` vs `913.0 ms`) with **1.81x** less RAM (`2.10 GiB` vs `3.79 GiB`), while `leanVM` beats Plonky3 on verification by **3.56x** (`14.5 ms` vs `51.9 ms`), proof size by **20.8%** (`240.9 KiB` vs `304.2 KiB`), and recursive merging (Plonky3's 36.9 s / 15 GB recursive tree was not run on this 15 GiB box).
 
-## 2. The 200 ms Quantumglow Slot Wall
+## 2. Proving Time Against a 200 ms Slot
 
 ### Directly Measured 8-Core AVX-512 Critical Paths (Compute-Only, Zero WAN)
 - Even a single 2-to-1 `leanVM` merge (`209.0 ms` prove + `22.1 ms` verify = `231.1 ms`) exceeds 200 ms before leaf proving or WAN vote collection.
@@ -62,14 +62,16 @@ Using optimistic `3.0x` (32-core) and `4.5x` (64-core) prover scaling over measu
 - 64-core depth-1 4-to-1 `leanVM` (1,024 sigs): `64.4 ms` leaf + `82.0 ms` merge + `22.0 ms` verify + `40.0 ms` WAN = `208.5 ms` (MISS)
 
 ## 3. Bandwidth Comparison vs SIMD-0772
+These figures use the draft at `2d40958c`, with a 76-byte header on each chunk. The version merged on December 23, 2026 has a 44-byte header, so a vote is 2,552 bytes. That makes the ratios below 10.59x, 8.39x and 12.85x.
+
 Raw ML-DSA-44 votes under SIMD-0772 cost `2,648 B/vote` (`2,420 B` sig + 3 QUIC chunk headers at `76 B` each):
 - At 1,024 validators: `2,648.0 KiB` raw vs `240.9 KiB` `leanVM` (**10.99x** smaller) and `304.2 KiB` Plonky3 Flock (**8.70x** smaller).
 - At 1,300 validators: `3,361.7 KiB` raw vs `252.2 KiB` `leanVM` (**13.33x** smaller).
 
-Conclusion: STARK vote aggregation delivers an 8.7x to 13.3x bandwidth win over raw ML-DSA-44 votes, but synchronous 200 ms CPU-only proving stalls Alpenglow. Quantumglow needs either an asynchronous multi-slot STARK certificate pipeline (for example, certifying every 4 to 8 slots) or GPU/FPGA prover acceleration.
+Conclusion: STARK vote aggregation needs 8.4x to 12.9x less bandwidth than raw ML-DSA-44 votes in the merged format (8.7x to 13.3x in the draft), but on the hardware tested here proving takes longer than a 200 ms slot. A design that aggregates votes this way would have to do it across several slots or with faster provers. Quantumglow avoids the step instead.
 
 ## 4. Lean 4.36.0 Formal Verification
-`lean/QuantumglowStarkBounds.lean` builds cleanly with **0 `sorry`** and **0 custom axioms** (13 main theorems plus 8 helper lemmas) proving validator disjointness (no double-counting), exact stake-sum preservation, 60%/80% quorum intersection (20%/60%), strict depth monotonicity, the 200 ms recursive wall (`tMerge + tVerify > 200`), and SIMD-0772 >13x compression.
+`lean/QuantumglowStarkBounds.lean` builds cleanly with **0 `sorry`** and **0 custom axioms** (13 main theorems plus 8 helper lemmas) proving validator disjointness (no double-counting), exact stake-sum preservation, 60%/80% quorum intersection (20%/60%), strict depth monotonicity, the 200 ms recursive wall (`tMerge + tVerify > 200`), and more than 13x compression against the draft's vote size. The last one doesn't hold for the merged format, where the ratio is 12.85x.
 
 ## Reproducing Locally
 
